@@ -1,0 +1,24 @@
+
+stages:
+  - build
+  - test
+
+build:
+  stage: build
+  tags:
+    - netology
+  script:
+    - echo "Building"
+    - New-Item -ItemType Directory -Force -Path build
+    - New-Item -ItemType File -Force -Path build/info.txt
+  artifacts:
+    paths:
+      - build/
+
+test:
+  stage: test
+  tags:
+    - netology
+  script:
+    - echo "Testing"
+    - if (Test-Path "build/info.txt") { Write-Output "File exists" } else { throw "File not found" }
